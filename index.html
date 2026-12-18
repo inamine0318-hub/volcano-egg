@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>火山島の卵</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-180.png">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="火山島の卵">
   <style>#_sp{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity 1s ease}#_sp.fade{opacity:0;pointer-events:none}#_sp img{max-width:75%;max-height:55%;object-fit:contain}</style>
   </head>
   <body>
@@ -11,6 +17,12 @@
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <script>setTimeout(function(){var e=document.getElementById('_sp');if(e){e.classList.add('fade');setTimeout(function(){e.remove()},1000)}},2500)</script>
+<script>
+  // アプリ化（PWA）：ホーム画面アイコン・オフライン用。ゲーム本体には関係しない。
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
   </body>
 </html>
 
